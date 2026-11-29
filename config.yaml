@@ -1,0 +1,64 @@
+# AI Trading System Configuration
+# Core Risk Parameters
+capital: 10000
+max_daily_loss: 100
+target_daily_profit: 150
+max_concurrent_trades: 3
+risk_per_trade: 0.01  # 1% of balance
+
+# Trading Pairs
+forex_pairs:
+  - "EURUSD"
+  - "GBPUSD" 
+  - "USDJPY"
+  - "USDCHF"
+  - "AUDUSD"
+  - "USDCAD"
+  - "NZDUSD"
+
+# Timeframes
+timeframes:
+  - "M1"
+  - "M5"
+  - "M15"
+  - "H1"
+
+# AI Model Parameters
+ai:
+  model_type: "gradient_boosted_trees"  # or "lstm"
+  retrain_frequency: 100  # trades
+  confidence_threshold: 0.7
+  lookback_periods: 100
+
+# ORB (Opening Range Breakout) Parameters
+orb:
+  range_minutes: 15
+  breakout_confirmation_candles: 2
+  min_breakout_strength: 0.5
+
+# Risk Management
+risk:
+  max_position_size: 0.02  # 2% of capital per trade
+  trailing_stop_activation: 0.5  # Start trailing at 50% of TP
+  partial_tp_levels: [0.5, 0.8]  # Take partial profits at these levels
+  max_slippage: 3  # pips
+
+# Data Storage
+data:
+  database_path: "data/trading.db"
+  historical_data_path: "data/historical/"
+  logs_path: "data/logs/"
+  models_path: "models/"
+
+# MT5 Connection
+mt5:
+  server: "YourBroker-Demo"
+  login: 12345678
+  password: "your_password"
+  timeout: 10000
+
+# Dashboard
+dashboard:
+  host: "localhost"
+  port: 8501
+  refresh_interval: 1  # seconds
